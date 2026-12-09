@@ -22,22 +22,22 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
     """
 
     if n_samples < 0:
-        raise ValueError(f"n_samples must not be negative")
+        raise ValueError("n_samples must not be negative")
 
     sampled_inputs = []
     for item in inputs:
-        type = item[0] #checks what input type it is
+        type_ = item[0] #checks what input type it is
 
-        if type == "constant":
+        if type_ == "constant":
             samples = np.full(n_samples, item[1])
-        elif type == "normal":
+        elif type_ == "normal":
             samples = rng.normal(loc=item[1], scale=item[2]) #loc: mean, scale: std
-        elif type == "poisson":
+        elif type_ == "poisson":
             samples = rng.poisson(lam=item[1], size=n_samples) #lam: expected rate
-        elif type == "empirical":
+        elif type_ == "empirical":
             samples = rng.choice(item[1], size=n_samples) #item[1]: the data set that is drawn from
         else:
-            raise ValueError(f"unknown input type: {type}") #raises ValueError if the input type is not any of the above
+            raise ValueError(f"unknown input type: {type_}") #raises ValueError if the input type is not any of the above
 
         sampled_inputs.append(samples)
     return function(*sampled_inputs)
