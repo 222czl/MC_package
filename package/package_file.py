@@ -10,9 +10,25 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
     """propagate sampled input values through a function
     Args:
         rng (np.random.Generator): random number generator to draw samples
-        inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate) or ("emperical", data)
-        function (Callable): function that recieves the sampled value for each input
+        inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate) or ("empirical", data)
+        function (Callable): function that receives the sampled value for each input
         n_samples (int): number of samples drawn per input
+    
     Returns:
         np.ndarray: result of evaluating "function" on the sampled input arrays
     """
+    sampled_inputs = []
+    for item in inputs:
+        type = item[0] #checks what input type it is
+
+        if type == "constant":
+            samples = np.full(n_samples, item[1])
+        elif type == "normal":
+            samples = rng.normal(loc=item[1], scale=item[2]) #loc: mean, scale: std
+        elif type == "poisson":
+            samples = rng.poisson(lam=item[1], size=n_samples) #lam: expected rate
+        elif type == "empirical":
+            samples = rng.choice(item[1], size=n_samples) #item[1]: the data set that is drawn from
+        
+        sampled_inputs.append(samples)
+    return function(*sampled_inputs)
