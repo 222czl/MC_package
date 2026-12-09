@@ -12,11 +12,18 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
         rng (np.random.Generator): random number generator to draw samples
         inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate) or ("empirical", data)
         function (Callable): function that receives the sampled value for each input
-        n_samples (int): number of samples drawn per input
+        n_samples (int): number of samples drawn per input. Must be a positive number.
     
     Returns:
         np.ndarray: result of evaluating "function" on the sampled input arrays
+    
+    Raises:
+        ValueError: if n_samples is negative, if the input has an unknown type
     """
+
+    if n_samples < 0:
+        raise ValueError(f"n_samples must not be negative")
+
     sampled_inputs = []
     for item in inputs:
         type = item[0] #checks what input type it is
@@ -29,6 +36,8 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
             samples = rng.poisson(lam=item[1], size=n_samples) #lam: expected rate
         elif type == "empirical":
             samples = rng.choice(item[1], size=n_samples) #item[1]: the data set that is drawn from
-        
+        else:
+            raise ValueError(f"unknown input type: {type}") #raises ValueError if the input type is not any of the above
+
         sampled_inputs.append(samples)
     return function(*sampled_inputs)
