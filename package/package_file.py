@@ -10,7 +10,7 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
     """propagate sampled input values through a function
     Args:
         rng (np.random.Generator): random number generator to draw samples
-        inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate) or ("empirical", data)
+        inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate), ("empirical", data) or ("uniform", low, high)
         function (Callable): function that receives the sampled value for each input
         n_samples (int): number of samples drawn per input. Must be a positive number.
     
@@ -31,11 +31,13 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
         if type_ == "constant":
             samples = np.full(n_samples, item[1])
         elif type_ == "normal":
-            samples = rng.normal(loc=item[1], scale=item[2]) #loc: mean, scale: std
+            samples = rng.normal(loc=item[1], scale=item[2], size=n_samples) #loc: mean, scale: std
         elif type_ == "poisson":
             samples = rng.poisson(lam=item[1], size=n_samples) #lam: expected rate
         elif type_ == "empirical":
             samples = rng.choice(item[1], size=n_samples) #item[1]: the data set that is drawn from
+        elif type == "uniform":
+            samples = rng.uniform(low=item[1], high=item[2])
         else:
             raise ValueError(f"unknown input type: {type_}") #raises ValueError if the input type is not any of the above
 
