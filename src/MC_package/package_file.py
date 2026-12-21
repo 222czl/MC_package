@@ -10,8 +10,21 @@ from typing import Any
 import numpy as np
 
 class RandomInput:
-    """blueprint for random input variables"""
+    """blue print for random input variables"""
     def sample(self, rng: np.random.Generator) -> Any:
+        """draws a sample using the given random number generator"""
+        ...
+
+class Constant(RandomInput):
+    """input that always returns the same value"""
+
+    def __init__(self, value: Any) -> None:
+        """stores the constant value"""
+        self.value = value
+        
+    def sample(self, rng: np.random.Generator) -> Any:
+        """returns the stored constant value"""
+        return self.value
 
 
 
