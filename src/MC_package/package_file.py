@@ -3,8 +3,19 @@
 #It should loop through each input and check the input type. For constants, the value should remain the same, a normal distribution should draw random values using mean and std,
 #a poisson distribution should draw numbers using its parameters, and an empirical distribution should draw samples randomly from a dataset.
 
-import numpy as np
+
 from collections.abc import Callable
+
+from typing import Any
+import numpy as np
+
+class RandomInput:
+    """blueprint for random input variables"""
+    def sample(self, rng: np.random.Generator) -> Any:
+
+
+
+
 
 def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int) -> np.ndarray:
     """propagate sampled input values through a function
@@ -43,3 +54,5 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
 
         sampled_inputs.append(samples)
     return function(*sampled_inputs)
+
+#Uniform, poisson

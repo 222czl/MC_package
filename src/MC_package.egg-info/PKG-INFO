@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: MC_package
+Version: 0.1.0
+Summary: Building a Monte Carlo Uncertainty Propagation Package (Mandatory project for DatF)
+Author-email: Laura Junker <czl222@alumni.ku.dk>
+Requires-Python: >=3.10

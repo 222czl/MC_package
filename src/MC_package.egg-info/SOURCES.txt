@@ -1,0 +1,7 @@
+pyproject.toml
+src/MC_package/__init__.py
+src/MC_package/package_file.py
+src/MC_package.egg-info/PKG-INFO
+src/MC_package.egg-info/SOURCES.txt
+src/MC_package.egg-info/dependency_links.txt
+src/MC_package.egg-info/top_level.txt
