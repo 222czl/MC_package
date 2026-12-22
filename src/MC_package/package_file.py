@@ -1,8 +1,3 @@
-#The propagate function should take an rng, a list of inputs descriptions, a function to propagate values through, and a number of samples. 
-# Inside the function, i wanna create a list to store the sampled values per input so all values go together in the function.
-#It should loop through each input and check the input type. For constants, the value should remain the same, a normal distribution should draw random values using mean and std,
-#a poisson distribution should draw numbers using its parameters, and an empirical distribution should draw samples randomly from a dataset.
-
 import numpy as np
 from collections.abc import Callable
 from typing import Any
@@ -37,6 +32,44 @@ class Empirical(RandomInput):
     def sample(self, rng: np.random.Generator) -> Any:
         """draws one observation randomly from the stored dataset"""
         return rng.choice(self.data)
+
+
+class Uniform(RandomInput):
+    """input drawn from a uniform distribution"""
+
+    def __init__(self, low: float, high: float) -> None:
+        """stores lower and upper bounds"""
+        self.low = low
+        self.high = high
+
+    def sample(self, rng: np.random.Generator) -> float:
+        """draws a sample from uniform distribution"""
+        return float(rng.uniform(self.low, self.high))
+
+
+class Poisson(RandomInput):
+    """input drawn from a poisson distribution"""
+
+    def __init__(self, lam: float) -> None:
+        """stores the rate parameter"""
+        self.lam = lam
+
+    def sample(self, rng: np.random.Generator) -> int:
+        """draws a sample from poisson distribution"""
+        return int(rng.poisson(self.lam))
+
+
+class Normal(RandomInput):
+    """input drawn from a normal distribution"""
+    def __init__(self, mean: float, std: float) -> None:
+        """stores mean and standard deviation"""
+        self.mean = mean
+        self.std = std
+
+    def sample(self, rng: np.random.Generator) -> float:
+        """draws a sample from the normal distribution"""
+        return float(rng.normal(self.mean, self.std))
+
 
 class Model(RandomInput):
     """input using a function that takes an rng and returns a value"""
@@ -74,6 +107,3 @@ def propagate(rng: np.random.Generator, inputs: list[RandomInput], function: Cal
         results.append(function(*sampled_inputs)) #calculates function output and saves it
 
     return np.array(results)
-
-
-#Uniform, poisson
