@@ -50,16 +50,30 @@ class Model(RandomInput):
         return self.model(rng)
             
 
-def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int) -> np.ndarray:
+def propagate(rng: np.random.Generator, inputs: list[RandomInput], function: Callable[..., Any], n_samples: int) -> np.ndarray:
     """propagate sampled input values through a function
     Args:
-        rng (np.random.Generator): random number generator to draw samples
-        inputs (list[tuple]): list of input tuples specifies distribution type and parameters: ("constant", value), ("normal", mean, std), ("poisson", rate), ("empirical", data) or ("uniform", low, high)
-        function (Callable): function that receives the sampled value for each input
-        n_samples (int): number of samples drawn per input. Must be a positive number.
+        rng (np.random.Generator): random number generator to draw samples.
+        inputs (list[RandomInput]): list of RandomInput objects to sample from.
+        function (Callable): function that receives one sampled value per input.
+        n_samples (int): number of MC samples to run. Must be a positive number.
+
     Returns:
-        np.ndarray: result of evaluating "function" on the sampled input arrays
+        np.ndarray: array containing the evaluated function output for each sample.
+
     Raises:
-        ValueError: if n_samples is negative, if the input has an unknown type
+        ValueError: if n_samples is less than one.
     """
+
+    if n_samples < 1:
+        raise ValueError("n_samples must be a positive integer")
+
+    results = []
+    for n in range(n_samples):
+        sampled_inputs = [inp.sample(rng) for inp in inputs] #gets one value from each input
+        results.append(function(*sampled_inputs)) #calculates function output and saves it
+
+    return np.array(results)
+
+
 #Uniform, poisson
